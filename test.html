@@ -1,0 +1,1855 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Abdul Wahab | Frontend Developer</title>
+    <meta
+      name="description"
+      content="Abdul Wahab, frontend developer in Rawalpindi. WordPress, Shopify, React and animation."
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fontsource-variable/sora@5/index.css"
+    />
+    <style>
+      :root {
+        --bg: #070b09;
+        --card: rgba(255, 255, 255, 0.045);
+        --line: rgba(255, 255, 255, 0.1);
+        --text: #e6f4ea;
+        --mute: #8fa89a;
+        --a: #22c55e;
+        --b: #5eead4;
+        --c: #a3e635;
+        --grad: linear-gradient(100deg, var(--a), var(--b), var(--c), var(--a));
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 80px;
+      }
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font:
+          16px/1.7 "Sora Variable",
+          system-ui,
+          sans-serif;
+        overflow-x: hidden;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      a:focus-visible,
+      button:focus-visible,
+      input:focus-visible,
+      textarea:focus-visible {
+        outline: 2px solid var(--b);
+        outline-offset: 3px;
+      }
+      .blob {
+        position: fixed;
+        width: 46vmax;
+        height: 46vmax;
+        border-radius: 50%;
+        filter: blur(90px);
+        opacity: 0.22;
+        z-index: -1;
+        animation: drift 18s ease-in-out infinite alternate;
+      }
+      .blob.one {
+        background: var(--a);
+        top: -18vmax;
+        left: -12vmax;
+      }
+      .blob.two {
+        background: var(--b);
+        bottom: -22vmax;
+        right: -14vmax;
+        animation-delay: -7s;
+      }
+      .blob.three {
+        background: var(--c);
+        top: 35%;
+        left: 55%;
+        opacity: 0.1;
+        animation-delay: -12s;
+      }
+      @keyframes drift {
+        to {
+          transform: translate(9vmax, 7vmax) scale(1.2);
+        }
+      }
+      #bar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 3px;
+        width: 100%;
+        background: var(--grad);
+        transform-origin: 0 50%;
+        transform: scaleX(0);
+        z-index: 20;
+      }
+      nav {
+        position: fixed;
+        top: 14px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 4px;
+        padding: 6px;
+        border: 1px solid var(--line);
+        border-radius: 99px;
+        background: rgba(9, 15, 11, 0.7);
+        backdrop-filter: blur(14px);
+        z-index: 10;
+        max-width: calc(100% - 20px);
+        overflow-x: auto;
+      }
+      nav a {
+        padding: 6px 14px;
+        border-radius: 99px;
+        font-size: 13px;
+        color: var(--mute);
+        transition: 0.3s;
+        white-space: nowrap;
+      }
+      nav a:hover {
+        color: var(--text);
+      }
+      nav a.on {
+        background: var(--a);
+        color: #fff;
+      }
+      section {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 100px 24px 20px;
+      }
+      h1 {
+        font-size: clamp(2.6rem, 7.5vw, 5.4rem);
+        line-height: 1.08;
+        letter-spacing: -0.03em;
+      }
+      h2 {
+        font-size: clamp(1.8rem, 4vw, 2.7rem);
+        letter-spacing: -0.02em;
+        margin-bottom: 34px;
+      }
+      h3 {
+        font-size: 1.05rem;
+      }
+      .g {
+        background: var(--grad);
+        background-size: 300% 100%;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        animation: flow 7s linear infinite;
+      }
+      @keyframes flow {
+        to {
+          background-position: 300% 0;
+        }
+      }
+      #home {
+        min-height: 100svh;
+        display: grid;
+        grid-template-columns: 1.4fr 1fr;
+        align-items: center;
+        gap: 40px;
+        padding-top: 90px;
+        padding-bottom: 40px;
+      }
+      #home > div {
+        animation: up 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+      }
+      @keyframes up {
+        from {
+          opacity: 0;
+          transform: translateY(34px);
+        }
+      }
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        border: 1px solid var(--line);
+        border-radius: 99px;
+        padding: 6px 16px;
+        font-size: 13px;
+        color: var(--mute);
+        margin-bottom: 22px;
+      }
+      .role {
+        font-size: clamp(1.05rem, 2.5vw, 1.5rem);
+        margin: 18px 0;
+        min-height: 1.7em;
+      }
+      #type {
+        color: var(--b);
+      }
+      #type::after {
+        content: "|";
+        animation: blink 0.9s step-end infinite;
+      }
+      @keyframes blink {
+        50% {
+          opacity: 0;
+        }
+      }
+      p.lead {
+        color: var(--mute);
+        max-width: 520px;
+      }
+      .btns {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 30px;
+      }
+      .btn {
+        display: inline-block;
+        padding: 13px 26px;
+        border-radius: 99px;
+        border: 1px solid var(--line);
+        font:
+          600 14px "Sora Variable",
+          system-ui,
+          sans-serif;
+        color: var(--text);
+        background: var(--card);
+        cursor: pointer;
+        transition:
+          transform 0.25s,
+          box-shadow 0.25s,
+          border-color 0.25s;
+      }
+      .btn:hover {
+        transform: translateY(-3px);
+        border-color: var(--a);
+        box-shadow: 0 10px 30px -10px var(--a);
+      }
+      .btn.main {
+        background: linear-gradient(100deg, var(--a), #2dd4bf);
+        border: 0;
+      }
+      .orb {
+        position: relative;
+        width: min(320px, 75vw);
+        aspect-ratio: 1;
+        margin: auto;
+        animation: float 6s ease-in-out infinite;
+      }
+      @keyframes float {
+        50% {
+          transform: translateY(-16px);
+        }
+      }
+      .orb::before {
+        content: "";
+        position: absolute;
+        inset: -8px;
+        border-radius: 50%;
+        background: conic-gradient(var(--a), var(--b), var(--c), var(--a));
+        animation: spin 8s linear infinite;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(1turn);
+        }
+      }
+      .face {
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        background: #0e1a13;
+        display: grid;
+        place-items: center;
+        font-size: 5rem;
+        font-weight: 800;
+        overflow: hidden;
+      }
+      .face img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .marquee {
+        overflow: hidden;
+        border-block: 1px solid var(--line);
+        padding: 16px 0;
+        margin-top: 20px;
+      }
+      .marquee div {
+        display: flex;
+        width: max-content;
+        animation: slide 30s linear infinite;
+      }
+      .marquee span {
+        padding: 0 28px;
+        color: var(--mute);
+        white-space: nowrap;
+      }
+      .marquee span::after {
+        content: "✦";
+        margin-left: 56px;
+        color: var(--a);
+      }
+      @keyframes slide {
+        to {
+          transform: translateX(-50%);
+        }
+      }
+      .reveal {
+        opacity: 0;
+        transform: translateY(40px);
+        transition:
+          opacity 0.8s,
+          transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      .reveal.in {
+        opacity: 1;
+        transform: none;
+      }
+      .grid {
+        display: grid;
+        gap: 18px;
+        grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 24px;
+        position: relative;
+        overflow: hidden;
+      }
+      .card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: radial-gradient(
+          260px circle at var(--x, -300px) var(--y, -300px),
+          rgba(34, 197, 94, 0.2),
+          transparent 70%
+        );
+      }
+      .card p,
+      .card small {
+        color: var(--mute);
+      }
+      .two-col {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+        gap: 18px;
+      }
+      .time {
+        border-left: 2px solid var(--a);
+        padding-left: 20px;
+        margin-top: 20px;
+      }
+      .skill {
+        margin-bottom: 18px;
+      }
+      .skill div {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 14px;
+      }
+      .track {
+        height: 8px;
+        background: var(--line);
+        border-radius: 9px;
+        margin-top: 7px;
+        overflow: hidden;
+      }
+      .track i {
+        display: block;
+        height: 100%;
+        width: 0;
+        background: linear-gradient(90deg, var(--a), var(--b));
+        border-radius: 9px;
+        transition: width 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s;
+      }
+      .in .track i {
+        width: var(--w);
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .chips span {
+        padding: 8px 16px;
+        border: 1px solid var(--line);
+        border-radius: 99px;
+        font-size: 14px;
+      }
+      .filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 18px;
+      }
+      .arrows {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 8px;
+      }
+      .arrows .btn {
+        padding: 8px 20px;
+        font-size: 18px;
+      }
+      .arrows .btn:disabled {
+        opacity: 0.3;
+        cursor: default;
+        transform: none;
+        box-shadow: none;
+      }
+      .filters .btn {
+        padding: 8px 18px;
+      }
+      .filters .on {
+        background: var(--a);
+        border-color: var(--a);
+      }
+      #projects {
+        display: flex;
+        gap: 18px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding: 10px 2px 16px;
+        scrollbar-width: thin;
+        scrollbar-color: var(--a) transparent;
+      }
+      .proj {
+        flex: 0 0 min(320px, 82%);
+        scroll-snap-align: start;
+        padding: 0;
+        display: block;
+        animation: pop 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+        transition:
+          transform 0.3s,
+          border-color 0.3s;
+      }
+      .proj[hidden] {
+        display: none;
+      }
+      .proj:hover {
+        transform: translateY(-8px);
+        border-color: var(--a);
+      }
+      @keyframes pop {
+        from {
+          opacity: 0;
+          transform: scale(0.9);
+        }
+      }
+      .thumb {
+        height: 180px;
+        position: relative;
+        display: grid;
+        place-items: center;
+        font-size: 3rem;
+        font-weight: 800;
+        overflow: hidden;
+      }
+      .thumb img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        background: #fff;
+        transition: transform 0.6s;
+      }
+      .proj:hover img {
+        transform: scale(1.08);
+      }
+      .proj .body {
+        padding: 18px 22px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+      }
+      .arrow {
+        transition: transform 0.3s;
+        color: var(--b);
+      }
+      .proj:hover .arrow {
+        transform: translate(5px, -5px);
+      }
+      .certs a {
+        display: block;
+        color: var(--mute);
+        padding: 5px 0;
+        transition: 0.25s;
+      }
+      .certs a:hover {
+        color: var(--b);
+        transform: translateX(6px);
+      }
+      form {
+        display: grid;
+        gap: 12px;
+      }
+      input,
+      textarea {
+        width: 100%;
+        background: rgba(0, 0, 0, 0.25);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 13px 16px;
+        color: var(--text);
+        font: inherit;
+        font-size: 14px;
+      }
+      footer {
+        text-align: center;
+        color: var(--mute);
+        padding: 70px 20px 30px;
+        font-size: 13px;
+      }
+      @media (max-width: 800px) {
+        #home {
+          grid-template-columns: 1fr;
+          text-align: center;
+        }
+        .orb {
+          order: -1;
+          width: 200px;
+        }
+        .face {
+          font-size: 3.5rem;
+        }
+        .btns {
+          justify-content: center;
+        }
+        p.lead {
+          margin: auto;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+          scroll-behavior: auto !important;
+        }
+      }
+      /* design layer */
+      html {
+        overflow-x: clip;
+      }
+      #net {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        pointer-events: none;
+      }
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -2;
+        background-image:
+          linear-gradient(var(--line) 1px, transparent 1px),
+          linear-gradient(90deg, var(--line) 1px, transparent 1px);
+        background-size: 64px 64px;
+        opacity: 0.35;
+        -webkit-mask-image: radial-gradient(
+          circle at 50% 30%,
+          #000,
+          transparent 75%
+        );
+        mask-image: radial-gradient(circle at 50% 30%, #000, transparent 75%);
+      }
+      .badge {
+        position: absolute;
+        padding: 9px 16px;
+        border-radius: 14px;
+        background: rgba(14, 26, 19, 0.85);
+        border: 1px solid var(--line);
+        backdrop-filter: blur(10px);
+        font-size: 13px;
+        font-weight: 600;
+        white-space: nowrap;
+        box-shadow: 0 12px 30px -10px #000;
+        animation: float 4s ease-in-out infinite;
+        z-index: 2;
+      }
+      .b1 {
+        top: 6%;
+        left: -12%;
+      }
+      .b2 {
+        top: 44%;
+        right: -16%;
+        animation-delay: -1.3s;
+      }
+      .b3 {
+        bottom: 2%;
+        left: -4%;
+        animation-delay: -2.6s;
+      }
+      .stats {
+        max-width: 1052px;
+        margin: 50px auto 0;
+        width: calc(100% - 48px);
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        background: var(--card);
+        text-align: center;
+      }
+      .stats div {
+        padding: 26px 10px;
+        color: var(--mute);
+        font-size: 13px;
+      }
+      .stats div + div {
+        border-left: 1px solid var(--line);
+      }
+      .stats b {
+        display: block;
+        font-size: clamp(1.8rem, 4vw, 2.8rem);
+        color: var(--text);
+        line-height: 1.2;
+      }
+      .big {
+        overflow: hidden;
+        margin-top: 90px;
+        transform: rotate(-2deg) scale(1.03);
+        background: linear-gradient(90deg, var(--a), var(--c));
+        padding: 14px 0;
+      }
+      .big div {
+        display: flex;
+        width: max-content;
+        animation: slide 26s linear infinite reverse;
+      }
+      .big span {
+        font-size: clamp(1.6rem, 4vw, 2.8rem);
+        font-weight: 800;
+        text-transform: uppercase;
+        padding: 0 22px;
+        white-space: nowrap;
+      }
+      h2 {
+        position: relative;
+        padding-top: 26px;
+      }
+      h2::before {
+        content: attr(data-n);
+        position: absolute;
+        top: 0;
+        left: 0;
+        font-size: 13px;
+        letter-spacing: 0.2em;
+        color: var(--b);
+      }
+      .tilt {
+        transform-style: preserve-3d;
+        will-change: transform;
+      }
+      #projects .proj {
+        transition:
+          transform 0.15s ease-out,
+          border-color 0.3s;
+      }
+      #top {
+        position: fixed;
+        right: 18px;
+        bottom: 18px;
+        width: 46px;
+        height: 46px;
+        padding: 0;
+        border-radius: 50%;
+        background: var(--a);
+        border: 0;
+        opacity: 0;
+        pointer-events: none;
+        transition: 0.3s;
+        z-index: 10;
+      }
+      #top.show {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      @media (max-width: 800px) {
+        .stats {
+          grid-template-columns: 1fr 1fr;
+        }
+        .stats div:nth-child(3) {
+          border-left: 0;
+        }
+        .stats div:nth-child(n + 3) {
+          border-top: 1px solid var(--line);
+        }
+        .b1 {
+          left: -22%;
+        }
+        .b2 {
+          right: -30%;
+        }
+        .b3 {
+          left: -18%;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #net {
+          display: none;
+        }
+      }
+      /* frontend developer theme */
+      .mono,
+      .code,
+      pre,
+      .tag.dev,
+      h2::before {
+        font-family: ui-monospace, SFMono-Regular, Consolas, Menlo, monospace;
+      }
+      h2::before {
+        letter-spacing: 0.04em;
+        font-size: 14px;
+      }
+      .code {
+        background: #0b120e;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 30px 60px -30px var(--a);
+      }
+      .code header {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        padding: 12px 16px;
+        border-bottom: 1px solid var(--line);
+        font-size: 12px;
+        color: var(--mute);
+      }
+      .code header i {
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        background: #ff5f57;
+      }
+      .code header i:nth-child(2) {
+        background: #febc2e;
+      }
+      .code header i:nth-child(3) {
+        background: #28c840;
+        margin-right: 10px;
+      }
+      pre {
+        padding: 20px;
+        font-size: 13.5px;
+        line-height: 1.9;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        color: #d6daf0;
+      }
+      #editor {
+        min-height: 340px;
+      }
+      .k {
+        color: #c792ea;
+      }
+      .s {
+        color: #a5e075;
+      }
+      .p {
+        color: #82aaff;
+      }
+      .n {
+        color: #ffb86c;
+      }
+      .flow {
+        list-style: none;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 18px;
+        position: relative;
+      }
+      .flow::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 54px;
+        height: 2px;
+        background: var(--grad);
+        background-size: 300% 100%;
+        animation: flow 4s linear infinite;
+      }
+      .flow li {
+        text-align: center;
+      }
+      .flow span {
+        position: relative;
+        display: grid;
+        place-items: center;
+        width: 60px;
+        height: 60px;
+        margin: 0 auto 14px;
+        border-radius: 50%;
+        background: #0e1a13;
+        border: 2px solid var(--a);
+        font-size: 1.6rem;
+        animation: pulse 2.4s ease-out infinite;
+      }
+      .flow li:nth-child(2) span {
+        animation-delay: 0.6s;
+      }
+      .flow li:nth-child(3) span {
+        animation-delay: 1.2s;
+      }
+      .flow li:nth-child(4) span {
+        animation-delay: 1.8s;
+      }
+      @keyframes pulse {
+        0% {
+          box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+        }
+        70%,
+        100% {
+          box-shadow: 0 0 0 16px rgba(34, 197, 94, 0);
+        }
+      }
+      @media (max-width: 800px) {
+        .flow {
+          grid-template-columns: 1fr;
+        }
+        .flow::before {
+          display: none;
+        }
+      }
+      /* project showcase */
+      #projects {
+        padding: 18px 4px 26px;
+        gap: 24px;
+      }
+      #projects .proj {
+        flex-basis: min(360px, 84%);
+        border-radius: 26px;
+        background:
+          linear-gradient(#0d1511, #0d1511) padding-box,
+          linear-gradient(
+              150deg,
+              hsl(var(--h) 90% 68%),
+              transparent 40%,
+              transparent 65%,
+              hsl(calc(var(--h) + 25) 90% 65%)
+            )
+            border-box;
+        border: 1.5px solid transparent;
+      }
+      #projects .proj:hover {
+        box-shadow: 0 18px 26px -18px hsl(var(--h) 90% 62%);
+      }
+      .proj .thumb {
+        height: 250px;
+        margin: 10px 10px 0;
+        border-radius: 18px;
+        background:
+          radial-gradient(
+            circle at 20% 15%,
+            hsl(var(--h) 90% 68%),
+            transparent 55%
+          ),
+          radial-gradient(
+            circle at 85% 90%,
+            hsl(calc(var(--h) + 25) 85% 55%),
+            transparent 55%
+          ),
+          hsl(var(--h) 55% 22%);
+        display: block;
+      }
+      .thumb em {
+        position: absolute;
+        right: 16px;
+        top: 2px;
+        font-size: 3.4rem;
+        font-style: normal;
+        font-weight: 800;
+        color: rgba(255, 255, 255, 0.2);
+      }
+      .thumb::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: -60%;
+        width: 35%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.3),
+          transparent
+        );
+        transform: skewX(-20deg);
+        transition: left 0.8s;
+        pointer-events: none;
+      }
+      .proj:hover .thumb::after {
+        left: 140%;
+      }
+      .device {
+        position: absolute;
+        left: 28px;
+        right: 28px;
+        top: 54px;
+        bottom: -14px;
+        border-radius: 14px 14px 0 0;
+        overflow: hidden;
+        background: #131f18;
+        box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.6);
+        display: flex;
+        flex-direction: column;
+        transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      .proj:hover .device {
+        transform: translateY(-12px);
+      }
+      .chrome {
+        display: flex;
+        gap: 6px;
+        padding: 9px 12px;
+      }
+      .chrome i {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #ff5f57;
+      }
+      .chrome i:nth-child(2) {
+        background: #febc2e;
+      }
+      .chrome i:nth-child(3) {
+        background: #28c840;
+      }
+      .screen {
+        position: relative;
+        flex: 1;
+        display: grid;
+        place-items: center;
+        font-size: 3rem;
+        font-weight: 800;
+        background: linear-gradient(160deg, hsl(var(--h) 45% 30%), #0c1410);
+      }
+      .screen img {
+        padding: 8px;
+      }
+      .app .device {
+        left: 50%;
+        right: auto;
+        width: 142px;
+        margin-left: -71px;
+        top: 28px;
+        border: 5px solid #030604;
+        border-bottom: 0;
+        border-radius: 28px 28px 0 0;
+      }
+      .app .chrome {
+        justify-content: center;
+      }
+      .app .chrome i {
+        display: none;
+      }
+      .app .chrome::after {
+        content: "";
+        width: 46px;
+        height: 8px;
+        border-radius: 9px;
+        background: #030604;
+      }
+      .view {
+        position: absolute;
+        left: 50%;
+        bottom: 22px;
+        transform: translate(-50%, 16px);
+        opacity: 0;
+        padding: 9px 20px;
+        border-radius: 99px;
+        background: #fff;
+        color: #0d1511;
+        font-size: 13px;
+        font-weight: 700;
+        white-space: nowrap;
+        transition: 0.35s;
+        z-index: 2;
+      }
+      .proj:hover .view,
+      .proj:focus-visible .view {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+      .proj .body {
+        padding: 26px 22px 20px;
+      }
+      .proj h3 {
+        margin-top: 8px;
+        font-size: 1.15rem;
+      }
+      .pill {
+        display: inline-block;
+        padding: 2px 12px;
+        border-radius: 99px;
+        font-size: 11px;
+        letter-spacing: 0.06em;
+        background: hsl(var(--h) 80% 60%/0.18);
+        color: hsl(var(--h) 90% 80%);
+      }
+      .proj .arrow {
+        display: grid;
+        place-items: center;
+        width: 42px;
+        height: 42px;
+        flex: none;
+        border-radius: 50%;
+        border: 1px solid var(--line);
+        color: var(--text);
+        transition: 0.35s;
+      }
+      .proj:hover .arrow {
+        background: hsl(var(--h) 75% 55%);
+        transform: rotate(45deg);
+      }
+      .meter {
+        height: 4px;
+        border-radius: 9px;
+        background: var(--line);
+        margin-bottom: 8px;
+        overflow: hidden;
+      }
+      .meter i {
+        display: block;
+        height: 100%;
+        width: 100%;
+        background: var(--grad);
+        transform-origin: 0 50%;
+        transform: scaleX(0.2);
+        transition: transform 0.2s;
+      }
+      /* mobile menu */
+      #burger {
+        display: none;
+      }
+      @media (max-width: 700px) {
+        #burger {
+          display: block;
+          position: fixed;
+          top: 14px;
+          right: 14px;
+          z-index: 12;
+          width: 50px;
+          height: 50px;
+          border-radius: 16px;
+          border: 1px solid var(--line);
+          background: rgba(9, 15, 11, 0.85);
+          backdrop-filter: blur(14px);
+          cursor: pointer;
+        }
+        #burger i {
+          position: absolute;
+          left: 14px;
+          width: 20px;
+          height: 2px;
+          border-radius: 2px;
+          background: var(--text);
+          transition: 0.35s;
+        }
+        #burger i:nth-child(1) {
+          top: 17px;
+        }
+        #burger i:nth-child(2) {
+          top: 23px;
+        }
+        #burger i:nth-child(3) {
+          top: 29px;
+        }
+        #burger.open i:nth-child(1) {
+          top: 23px;
+          transform: rotate(45deg);
+        }
+        #burger.open i:nth-child(2) {
+          opacity: 0;
+        }
+        #burger.open i:nth-child(3) {
+          top: 23px;
+          transform: rotate(-45deg);
+        }
+        nav {
+          top: 74px;
+          left: 14px;
+          right: 14px;
+          max-width: none;
+          max-height: calc(100dvh - 90px);
+          overflow-y: auto;
+          transform: translateY(-14px) scale(0.96);
+          transform-origin: top right;
+          flex-direction: column;
+          border-radius: 24px;
+          padding: 12px;
+          background: rgba(9, 15, 11, 0.96);
+          box-shadow: 0 30px 60px -20px #000;
+          opacity: 0;
+          visibility: hidden;
+          transition: 0.35s;
+        }
+        nav.open {
+          opacity: 1;
+          visibility: visible;
+          transform: none;
+        }
+        nav a {
+          padding: 13px 18px;
+          border-radius: 14px;
+          font-size: 16px;
+        }
+      }
+      /* coder colors: dark ink on bright green */
+      .btn.main,
+      nav a.on,
+      .filters .btn.on,
+      #top,
+      .big {
+        color: #04130a;
+      }
+      nav a.on:hover {
+        color: #04130a;
+      }
+      ::selection {
+        background: var(--a);
+        color: #04130a;
+      }
+      .k {
+        color: #4ade80;
+      }
+      .p {
+        color: #5eead4;
+      }
+      .s {
+        color: #d9f99d;
+      }
+      .n {
+        color: #fbbf24;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="net" aria-hidden="true"></canvas>
+    <div id="bar"></div>
+    <div class="blob one"></div>
+    <div class="blob two"></div>
+    <div class="blob three"></div>
+    <button
+      type="button"
+      id="burger"
+      aria-label="Menu"
+      aria-expanded="false"
+      aria-controls="menu"
+    >
+      <i></i><i></i><i></i>
+    </button>
+    <nav id="menu">
+      <a href="#home">Home</a><a href="#about">About</a
+      ><a href="#skills">Skills</a><a href="#work">Work</a
+      ><a href="#services">Services</a><a href="#contact">Contact</a>
+    </nav>
+
+    <section id="home">
+      <div>
+        <span class="tag dev">&lt;FrontendDeveloper /&gt; · Rawalpindi</span>
+        <h1>Hi, I'm<br /><span class="g">Abdul Wahab</span></h1>
+        <div class="role">
+          I build <span id="type">WordPress websites</span>
+        </div>
+        <p class="lead">
+          Frontend developer turning designs into clean, responsive and lively
+          websites. Strong in problem solving, front end and JavaScript.
+        </p>
+        <div class="btns">
+          <a class="btn main" href="#work">View my work</a>
+          <a
+            class="btn"
+            href="https://abdul-wahab-portfolio.vercel.app/(Abdul_Wahab)_Resume.pdf"
+            target="_blank"
+            rel="noopener"
+            >Download resume</a
+          >
+        </div>
+      </div>
+      <div class="orb">
+        <span class="badge b1">⚛️ React</span
+        ><span class="badge b2">🛍️ Shopify</span
+        ><span class="badge b3">🧩 WordPress</span>
+        <div class="face">
+          AW<img
+            src="https://abdul-wahab-portfolio.vercel.app/assets/img/me.jpg"
+            alt="Abdul Wahab"
+            onerror="this.remove()"
+          />
+        </div>
+      </div>
+    </section>
+
+    <div class="stats reveal">
+      <div><b data-to="15">15</b>Projects shown</div>
+      <div><b data-to="10">10</b>Certificates</div>
+      <div><b data-to="2021">2021</b>Freelancing since</div>
+      <div><b data-to="6">6</b>Services</div>
+    </div>
+
+    <div class="marquee" aria-hidden="true"><div id="mq"></div></div>
+
+    <section id="code">
+      <h2 class="reveal" data-n="&lt;Profile /&gt;">
+        Me, in <span class="g">code</span>
+      </h2>
+      <div class="code reveal">
+        <header><i></i><i></i><i></i>developer.js</header>
+        <pre
+          id="editor"
+          aria-label="Abdul Wahab profile written as JavaScript"
+        ></pre>
+      </div>
+    </section>
+
+    <section id="about">
+      <h2 class="reveal" data-n="&lt;About /&gt;">
+        My <span class="g">journey</span>
+      </h2>
+      <div class="two-col">
+        <div class="card reveal">
+          <h3>Experience</h3>
+          <div class="time">
+            <small>2024 to present</small>
+            <h3>Frontend Developer</h3>
+            <p>WordPress and Shopify at 99 Technologies</p>
+          </div>
+          <div class="time">
+            <small>2021 to present</small>
+            <h3>Freelancer</h3>
+            <p>WordPress, Shopify and animation work</p>
+          </div>
+        </div>
+        <div class="card reveal">
+          <h3>Education</h3>
+          <div class="time">
+            <small>2017 to 2021</small>
+            <h3>Bachelor of Computer Science</h3>
+            <p>Capital University of Science &amp; Technology</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2 class="reveal" data-n="&lt;Skills /&gt;">
+        What I <span class="g">work with</span>
+      </h2>
+      <div class="two-col">
+        <div class="card reveal" id="bars"></div>
+        <div class="card reveal">
+          <h3 style="margin-bottom: 18px">Also working with</h3>
+          <div class="chips">
+            <span>React.js</span><span>MongoDB</span><span>MERN stack</span
+            ><span>Backend</span><span>PHP</span><span>Photoshop</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="process">
+      <h2 class="reveal" data-n="&lt;Process /&gt;">
+        From design to <span class="g">launch</span>
+      </h2>
+      <ol class="flow">
+        <li class="card reveal" style="transition-delay: 0s">
+          <span>🎨</span><small>Step 1</small>
+          <h3>Design</h3>
+          <p>Start from a Figma, PSD or XD design.</p>
+        </li>
+        <li class="card reveal" style="transition-delay: 0.15s">
+          <span>💻</span><small>Step 2</small>
+          <h3>Code</h3>
+          <p>Turn it into clean HTML, CSS and JavaScript.</p>
+        </li>
+        <li class="card reveal" style="transition-delay: 0.3s">
+          <span>✨</span><small>Step 3</small>
+          <h3>Animate</h3>
+          <p>Add smooth motion and responsive behavior.</p>
+        </li>
+        <li class="card reveal" style="transition-delay: 0.44999999999999996s">
+          <span>🚀</span><small>Step 4</small>
+          <h3>Launch</h3>
+          <p>Test on desktop and mobile, then go live.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section id="work">
+      <h2 class="reveal" data-n="&lt;Projects /&gt;">
+        Selected <span class="g">projects</span>
+      </h2>
+      <div class="filters" id="filters"></div>
+      <div
+        id="projects"
+        tabindex="0"
+        role="region"
+        aria-label="Projects, scroll sideways"
+      ></div>
+      <div class="meter" aria-hidden="true"><i id="meter"></i></div>
+      <div class="arrows">
+        <button
+          type="button"
+          class="btn"
+          id="prev"
+          aria-label="Previous projects"
+        >
+          ←</button
+        ><button type="button" class="btn" id="next" aria-label="Next projects">
+          →
+        </button>
+      </div>
+    </section>
+
+    <section id="services">
+      <h2 class="reveal" data-n="&lt;Services /&gt;">
+        How I can <span class="g">help</span>
+      </h2>
+      <div class="grid" id="serv"></div>
+    </section>
+
+    <div class="big" aria-hidden="true"><div id="mq2"></div></div>
+
+    <section id="certificates">
+      <h2 class="reveal" data-n="&lt;Certificates /&gt;">
+        <span class="g">Certificates</span>
+      </h2>
+      <div class="grid certs" id="certs"></div>
+    </section>
+
+    <section id="contact">
+      <h2 class="reveal" data-n="&lt;Contact /&gt;">
+        Let's <span class="g">work together</span>
+      </h2>
+      <div class="two-col">
+        <div class="card reveal">
+          <p>Have a project in mind? Get in touch.</p>
+          <br />
+          <p>
+            ✉️
+            <a href="mailto:Abdulwahabmughal10@gmail.com"
+              >Abdulwahabmughal10@gmail.com</a
+            >
+          </p>
+          <p>📞 <a href="tel:+923245807128">+92 324 5807128</a></p>
+          <p>📍 Safari Villas, Bahria Town, Rawalpindi</p>
+          <div class="btns">
+            <a
+              class="btn"
+              href="https://www.linkedin.com/in/abdul-wahab-mughal-/"
+              target="_blank"
+              rel="noopener"
+              >LinkedIn</a
+            >
+            <a
+              class="btn"
+              href="https://www.facebook.com/AbdulWahabMughal1996/"
+              target="_blank"
+              rel="noopener"
+              >Facebook</a
+            >
+            <a
+              class="btn"
+              href="https://www.instagram.com/abdul_wahab_mughal_/"
+              target="_blank"
+              rel="noopener"
+              >Instagram</a
+            >
+          </div>
+        </div>
+        <form class="card reveal" id="form">
+          <input
+            id="name"
+            placeholder="Your name"
+            aria-label="Your name"
+            required
+          />
+          <input
+            id="subject"
+            placeholder="Subject"
+            aria-label="Subject"
+            required
+          />
+          <textarea
+            id="msg"
+            rows="5"
+            placeholder="Your message"
+            aria-label="Your message"
+            required
+          ></textarea>
+          <button class="btn main">Send via your email app</button>
+        </form>
+      </div>
+    </section>
+    <button type="button" class="btn" id="top" aria-label="Back to top">
+      ↑
+    </button>
+    <footer>© <span id="yr"></span> Abdul Wahab</footer>
+
+    <script>
+      const $ = (s) => document.querySelector(s),
+        site = "https://abdul-wahab-portfolio.vercel.app/";
+
+      const tech = [
+        "WordPress",
+        "Shopify",
+        "React.js",
+        "JavaScript",
+        "Firebase",
+        "Shopify Liquid",
+        "React Native",
+        "Android",
+        "Figma to HTML",
+      ];
+      $("#mq").innerHTML = [...tech, ...tech]
+        .map((t) => `<span>${t}</span>`)
+        .join("");
+
+      $("#bars").innerHTML = [
+        ["Figma / PSD / XD to HTML & CSS", 90],
+        ["Android (XML / Java)", 80],
+        ["Firebase", 75],
+        ["Shopify Liquid", 75],
+        ["JavaScript", 70],
+      ]
+        .map(
+          ([n, v]) =>
+            `<div class="skill"><div><span>${n}</span><b>${v}%</b></div><div class="track"><i style="--w:${v}%"></i></div></div>`,
+        )
+        .join("");
+
+      /* name, category, id on the existing details page, image */
+      const P = [
+        ["Oliomama", "Web", 1, "oliomama_logo.jpg"],
+        ["Kit Gaming", "Web", 5, "kitgaming_logo.png"],
+        ["Sundown Studio", "Web", 10, "sundown%20studio.png"],
+        ["99 Technologies", "WordPress", 12, "99Technologies.jpg"],
+        ["Blue Ribbon", "WordPress", 13, "blueribbon.jpg"],
+        ["Rupani Foundation USA", "WordPress", 14, ""],
+        ["Calculator", "React", 7, "calculator_img.png"],
+        ["Hover Box", "React", 9, "Hover-box.png"],
+        ["Todo List", "React", 6, ""],
+        ["Crazy Slider Effects", "Web", 11, "crazy%20slider%20effects.png"],
+        ["Animation Set", "Web", 8, "animation_logo.png"],
+        ["Funbook", "Web", 3, "funbook_logo.jpg"],
+        ["ShadiPedia", "App", 0, "shadipedia_logo.jpg"],
+        ["Try Kar Lo", "App", 2, "Try_kar_lo_logo.jpg"],
+        ["Auctionare", "App", 4, "Auctionare_logo.jpg"],
+      ];
+      $("#projects").innerHTML = P.map(([n, c, id, img], i) => {
+        const h = 125 + ((i * 23) % 65),
+          ini = n
+            .split(" ")
+            .map((w) => w[0])
+            .slice(0, 2)
+            .join("");
+        return `<a class="card proj ${c === "App" ? "app" : ""}" data-c="${c}" style="--h:${h};animation-delay:${(i % 6) * 70}ms" href="${site}portfolio-details.html?id=${id}" target="_blank" rel="noopener">
+<div class="thumb"><em>${String(i + 1).padStart(2, "0")}</em>
+<div class="device"><div class="chrome"><i></i><i></i><i></i></div><div class="screen">${ini}${img ? `<img loading="lazy" src="${site}assets/img/portfolio/${img}" alt="" onerror="this.remove()">` : ""}</div></div>
+<span class="view">View project ↗</span></div>
+<div class="body"><div><span class="pill">${c}</span><h3>${n}</h3></div><span class="arrow">↗</span></div></a>`;
+      }).join("");
+
+      $("#filters").innerHTML = ["All", "Web", "WordPress", "React", "App"]
+        .map(
+          (f, i) =>
+            `<button type="button" class="btn ${i ? "" : "on"}">${f}</button>`,
+        )
+        .join("");
+      $("#filters").onclick = (e) => {
+        const b = e.target.closest("button");
+        if (!b) return;
+        document
+          .querySelectorAll("#filters button")
+          .forEach((x) => x.classList.toggle("on", x === b));
+        document
+          .querySelectorAll(".proj")
+          .forEach(
+            (p) =>
+              (p.hidden =
+                b.textContent !== "All" && p.dataset.c !== b.textContent),
+          );
+        $("#projects").scrollTo({ left: 0 });
+        ends();
+      };
+
+      /* project slider */
+      const row = $("#projects"),
+        step = (d) =>
+          row.scrollBy({ left: d * row.clientWidth * 0.9, behavior: "smooth" });
+      function ends() {
+        $("#meter").style.transform =
+          `scaleX(${Math.min(1, (row.scrollLeft + row.clientWidth) / row.scrollWidth)})`;
+        $("#prev").disabled = row.scrollLeft < 5;
+        $("#next").disabled =
+          row.scrollLeft > row.scrollWidth - row.clientWidth - 5;
+      }
+      $("#prev").onclick = () => step(-1);
+      $("#next").onclick = () => step(1);
+      row.addEventListener("scroll", ends, { passive: true });
+      addEventListener("resize", ends);
+      ends();
+
+      $("#serv").innerHTML = [
+        [
+          "🧩",
+          "WordPress",
+          "Business and portfolio websites you can manage yourself.",
+        ],
+        ["🛍️", "Shopify", "Online stores and custom Liquid theme work."],
+        ["⚛️", "React.js", "Interactive web interfaces and small web apps."],
+        [
+          "🎨",
+          "Frontend",
+          "Figma, PSD or XD designs turned into HTML and CSS.",
+        ],
+        ["🗄️", "MERN & PHP", "Full stack and server side features."],
+        ["📱", "Mobile apps", "Android and React Native apps."],
+      ]
+        .map(
+          ([i, t, d]) =>
+            `<div class="card reveal"><div style="font-size:2rem">${i}</div><h3>${t}</h3><p>${d}</p></div>`,
+        )
+        .join("");
+
+      const C = "assets/img/certificate/";
+      $("#certs").innerHTML = [
+        [
+          "HackerRank",
+          [
+            [
+              "JavaScript (Basic)",
+              "hackerRank/javascript_basic%20certificate.PNG",
+            ],
+            [
+              "Problem Solving (Basic)",
+              "hackerRank/problem_solving_basic%20certificate.PNG",
+            ],
+            [
+              "Problem Solving (Intermediate)",
+              "hackerRank/problem_solving_intermediate%20certificate.PNG",
+            ],
+          ],
+        ],
+        [
+          "Coursera",
+          [
+            [
+              "Front-End Development",
+              "coursera/Introduction%20to%20Front-End%20Development%20Certificate.PNG",
+            ],
+            [
+              "Programming with JavaScript",
+              "coursera/Programmingwith%20JavaScript%20Certificate.PNG",
+            ],
+            [
+              "Server side JavaScript",
+              "coursera/Server%20side%20JavaScript.PNG",
+            ],
+            [
+              "REST APIs with Node.js",
+              "coursera/Building%20REST%20APIs%20Using%20Node%20js.PNG",
+            ],
+            ["React Basics", "coursera/React%20Basics.PNG"],
+            ["Advanced React", "coursera/Advanced%20React.PNG"],
+          ],
+        ],
+        [
+          "Great Learning",
+          [
+            [
+              "Front End Development: HTML",
+              "greatlearning/Front%20End%20Development%20-%20HTML.jpg",
+            ],
+          ],
+        ],
+      ]
+        .map(
+          ([h, l]) =>
+            `<div class="card reveal"><h3>${h}</h3>${l.map(([n, u]) => `<a href="${site + C + u}" target="_blank" rel="noopener">${n} ↗</a>`).join("")}</div>`,
+        )
+        .join("");
+
+      /* typing effect */
+      const words = [
+        "WordPress websites",
+        "Shopify stores",
+        "React interfaces",
+        "smooth animations",
+        "mobile apps",
+      ];
+      if (!matchMedia("(prefers-reduced-motion:reduce)").matches) {
+        let w = 0,
+          n = words[0].length,
+          d = -1;
+        (function tick() {
+          const s = words[w];
+          n += d;
+          $("#type").textContent = s.slice(0, n);
+          let t = d < 0 ? 45 : 90;
+          if (d > 0 && n === s.length) {
+            d = -1;
+            t = 1600;
+          } else if (n === 0) {
+            d = 1;
+            w = (w + 1) % words.length;
+          }
+          setTimeout(tick, t);
+        })();
+      }
+
+      const io = new IntersectionObserver(
+        (es) =>
+          es.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("in");
+              io.unobserve(e.target);
+            }
+          }),
+        { threshold: 0.12 },
+      );
+      document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+      document.addEventListener("pointermove", (e) => {
+        const c = e.target.closest(".card");
+        if (!c) return;
+        const r = c.getBoundingClientRect();
+        c.style.setProperty("--x", e.clientX - r.left + "px");
+        c.style.setProperty("--y", e.clientY - r.top + "px");
+      });
+
+      const links = [...document.querySelectorAll("nav a")];
+      /* mobile menu: closes on link, outside tap or Escape */
+      function setMenu(open) {
+        $("#menu").classList.toggle("open", open);
+        $("#burger").classList.toggle("open", open);
+        $("#burger").setAttribute("aria-expanded", open);
+      }
+      $("#burger").onclick = () =>
+        setMenu(!$("#menu").classList.contains("open"));
+      addEventListener("click", (e) => {
+        if (e.target.closest("nav a") || !e.target.closest("nav,#burger"))
+          setMenu(false);
+      });
+      addEventListener("keydown", (e) => {
+        if (e.key === "Escape") setMenu(false);
+      });
+      function scroll() {
+        const h = document.documentElement;
+        $("#bar").style.transform =
+          `scaleX(${h.scrollTop / (h.scrollHeight - h.clientHeight) || 0})`;
+        let cur = links[0];
+        links.forEach((a) => {
+          if (
+            $(a.getAttribute("href")).getBoundingClientRect().top <
+            innerHeight * 0.4
+          )
+            cur = a;
+        });
+        links.forEach((a) => a.classList.toggle("on", a === cur));
+      }
+      addEventListener("scroll", scroll, { passive: true });
+      scroll();
+
+      $("#form").onsubmit = (e) => {
+        e.preventDefault();
+        location.href = `mailto:Abdulwahabmughal10@gmail.com?subject=${encodeURIComponent($("#subject").value)}&body=${encodeURIComponent($("#msg").value + "\n\nFrom: " + $("#name").value)}`;
+      };
+      /* second banner */
+      const say = [
+        "Design",
+        "✦",
+        "Develop",
+        "✦",
+        "Animate",
+        "✦",
+        "Launch",
+        "✦",
+      ];
+      $("#mq2").innerHTML = [...say, ...say, ...say, ...say]
+        .map((t) => `<span>${t}</span>`)
+        .join("");
+      $("#top").onclick = () => scrollTo({ top: 0, behavior: "smooth" });
+      addEventListener(
+        "scroll",
+        () => $("#top").classList.toggle("show", scrollY > 600),
+        { passive: true },
+      );
+
+      const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
+      /* counters (the year is left as is) */
+      if (!still) {
+        const co = new IntersectionObserver((es) =>
+          es.forEach((e) => {
+            if (!e.isIntersecting) return;
+            co.unobserve(e.target);
+            const el = e.target,
+              to = +el.dataset.to,
+              t0 = performance.now();
+            (function f(t) {
+              const k = Math.min((t - t0) / 1400, 1);
+              el.textContent = Math.round(to * (1 - (1 - k) ** 3));
+              if (k < 1) requestAnimationFrame(f);
+            })(t0);
+          }),
+        );
+        document.querySelectorAll("[data-to]").forEach((el) => {
+          if (+el.dataset.to < 1000) co.observe(el);
+        });
+      }
+
+      /* 3D tilt, mouse only */
+      if (!still && matchMedia("(hover:hover)").matches)
+        document.querySelectorAll(".proj,#serv .card").forEach((c) => {
+          c.classList.add("tilt");
+          c.addEventListener("pointermove", (e) => {
+            const r = c.getBoundingClientRect(),
+              x = (e.clientX - r.left) / r.width - 0.5,
+              y = (e.clientY - r.top) / r.height - 0.5;
+            c.style.transform = `perspective(700px) rotateY(${x * 12}deg) rotateX(${-y * 12}deg) translateY(-4px)`;
+          });
+          c.addEventListener("pointerleave", () => (c.style.transform = ""));
+        });
+
+      /* particle network */
+      if (!still) {
+        const cv = $("#net"),
+          x = cv.getContext("2d");
+        let W,
+          H,
+          pts = [],
+          m = { x: -999, y: -999 };
+        const size = () => {
+          W = cv.width = innerWidth;
+          H = cv.height = innerHeight;
+          pts = Array.from(
+            { length: Math.min(80, ((W * H) / 16000) | 0) },
+            () => ({
+              x: Math.random() * W,
+              y: Math.random() * H,
+              u: (Math.random() - 0.5) * 0.4,
+              v: (Math.random() - 0.5) * 0.4,
+            }),
+          );
+        };
+        const line = (a, b, d, max) => {
+          if (d < max) {
+            x.strokeStyle = `rgba(34,197,94,${(1 - d / max) * 0.5})`;
+            x.beginPath();
+            x.moveTo(a.x, a.y);
+            x.lineTo(b.x, b.y);
+            x.stroke();
+          }
+        };
+        size();
+        addEventListener("resize", size);
+        addEventListener(
+          "pointermove",
+          (e) => (m = { x: e.clientX, y: e.clientY }),
+        );
+        (function draw() {
+          x.clearRect(0, 0, W, H);
+          pts.forEach((p, i) => {
+            p.x = (p.x + p.u + W) % W;
+            p.y = (p.y + p.v + H) % H;
+            x.fillStyle = "rgba(94,234,212,.6)";
+            x.beginPath();
+            x.arc(p.x, p.y, 1.6, 0, 7);
+            x.fill();
+            for (let j = i + 1; j < pts.length; j++)
+              line(p, pts[j], Math.hypot(p.x - pts[j].x, p.y - pts[j].y), 120);
+            line(p, m, Math.hypot(p.x - m.x, p.y - m.y), 170);
+          });
+          requestAnimationFrame(draw);
+        })();
+      }
+      /* code editor: [class, text] tokens typed one character at a time */
+      const q = (t) => ["s", `'${t}'`],
+        line = (key, ...v) => [
+          ["p", "  " + key],
+          ["", ": "],
+          ...v,
+          ["", ",\n"],
+        ];
+      const list = (a) => [
+        ["", "["],
+        ...a.flatMap((t, i) => (i ? [["", ", "], q(t)] : [q(t)])),
+        ["", "]"],
+      ];
+      const tokens = [
+        ["k", "const "],
+        ["", "developer = {\n"],
+        ...line("name", q("Abdul Wahab")),
+        ...line("role", q("Frontend Developer")),
+        ...line("city", q("Rawalpindi")),
+        ...line("company", q("99 Technologies")),
+        ...line("stack", ...list(["HTML", "CSS", "JavaScript", "React"])),
+        ...line("platforms", ...list(["WordPress", "Shopify"])),
+        ...line("freelancingSince", ["n", "2021"]),
+        ["", "};"],
+      ];
+      const ed = $("#editor"),
+        total = tokens.reduce((a, t) => a + t[1].length, 0);
+      function paint(n) {
+        ed.textContent = "";
+        for (const [c, t] of tokens) {
+          if (n <= 0) break;
+          const e = document.createElement("span");
+          e.className = c;
+          e.textContent = t.slice(0, n);
+          ed.append(e);
+          n -= t.length;
+        }
+      }
+      if (still) paint(total);
+      else
+        new IntersectionObserver(
+          (es, o) => {
+            if (!es[0].isIntersecting) return;
+            o.disconnect();
+            let n = 0;
+            const id = setInterval(() => {
+              paint(++n);
+              if (n >= total) clearInterval(id);
+            }, 18);
+          },
+          { threshold: 0.3 },
+        ).observe(ed);
+
+      $("#yr").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
